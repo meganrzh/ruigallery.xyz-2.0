@@ -44,9 +44,105 @@
   }
 }
 
-/* Calligraphic stroke animation helpers */
-@keyframes dash {
+/* Homepage calligraphy artwork positioning & native SVG mask stroke animation */
+.rui-calligraphy-mark {
+  position: absolute;
+  width: var(--cal-w-mobile, 176px);
+  right: var(--cal-right-mobile, 14px);
+  top: var(--cal-top-mobile, 272px);
+  transform: rotate(var(--cal-rot-mobile, -1.5deg));
+  transform-origin: center center;
+  opacity: var(--cal-opacity-mobile, var(--cal-opacity, 1));
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .rui-calligraphy-mark {
+    width: var(--cal-w-tablet, 288px);
+    right: var(--cal-right-tablet, 20px);
+    top: var(--cal-top-tablet, 82px);
+    transform: rotate(var(--cal-rot-tablet, -1.5deg));
+    opacity: var(--cal-opacity-tablet, var(--cal-opacity, 1));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rui-calligraphy-mark {
+    width: var(--cal-w-desktop, 324px);
+    right: var(--cal-right-desktop, 11%);
+    top: var(--cal-top-desktop, 76px);
+    transform: rotate(var(--cal-rot-desktop, -1.5deg));
+    opacity: var(--cal-opacity-desktop, var(--cal-opacity, 1));
+  }
+}
+
+@media (min-width: 1280px) {
+  .rui-calligraphy-mark {
+    width: var(--cal-w-wide, 395px);
+    right: var(--cal-right-wide, 42.99%);
+    top: var(--cal-top-wide, 25px);
+    transform: rotate(var(--cal-rot-wide, -1.5deg));
+    opacity: var(--cal-opacity-wide, var(--cal-opacity, 1));
+  }
+}
+
+/* Dev-only composition editor overlay aligned identically to .rui-calligraphy-mark without fading with artwork opacity */
+.rui-calligraphy-mark-box {
+  position: absolute;
+  width: var(--cal-w-mobile, 176px);
+  right: var(--cal-right-mobile, 14px);
+  top: var(--cal-top-mobile, 272px);
+  transform: rotate(var(--cal-rot-mobile, -1.5deg));
+  transform-origin: center center;
+}
+
+@media (min-width: 768px) {
+  .rui-calligraphy-mark-box {
+    width: var(--cal-w-tablet, 288px);
+    right: var(--cal-right-tablet, 20px);
+    top: var(--cal-top-tablet, 82px);
+    transform: rotate(var(--cal-rot-tablet, -1.5deg));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rui-calligraphy-mark-box {
+    width: var(--cal-w-desktop, 324px);
+    right: var(--cal-right-desktop, 11%);
+    top: var(--cal-top-desktop, 76px);
+    transform: rotate(var(--cal-rot-desktop, -1.5deg));
+  }
+}
+
+@media (min-width: 1280px) {
+  .rui-calligraphy-mark-box {
+    width: var(--cal-w-wide, 395px);
+    right: var(--cal-right-wide, 42.99%);
+    top: var(--cal-top-wide, 25px);
+    transform: rotate(var(--cal-rot-wide, -1.5deg));
+  }
+}
+
+.rui-calligraphy-mask-stroke {
+  stroke-dasharray: 1.02 1.08;
+  stroke-dashoffset: 1.04;
+  animation-name: rui-calligraphy-stroke-reveal;
+  animation-fill-mode: both;
+}
+
+@keyframes rui-calligraphy-stroke-reveal {
+  from {
+    stroke-dashoffset: 1.04;
+  }
   to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rui-calligraphy-mask-stroke {
+    animation: none;
     stroke-dashoffset: 0;
   }
 }

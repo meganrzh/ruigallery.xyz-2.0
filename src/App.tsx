@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { ArchiveProvider, useArchive } from './context/ArchiveContext';
 import { AppView } from './types';
 import { Navigation } from './components/Navigation';
 import { RuiHero } from './components/RuiHero';
+import { HomepageCalligraphyOverlay } from './components/HomepageCalligraphyOverlay';
 import { CuratedEditorialGrid } from './components/CuratedEditorialGrid';
 import { LaboratoryView } from './components/LaboratoryView';
 import { CollectionDetail } from './components/CollectionDetail';
@@ -12,6 +13,10 @@ import { ArchiveIndexTable } from './components/ArchiveIndexTable';
 import { AboutView } from './components/AboutView';
 import { AdminDashboard } from './components/AdminDashboard';
 import { Footer } from './components/Footer';
+
+const DevHomepageCalligraphyStudio = import.meta.env.DEV
+  ? React.lazy(() => import('./components/DevHomepageCalligraphyStudio'))
+  : null;
 
 function parseHash(hash: string): AppView {
   const clean = hash.replace(/^#\/?/, '');
@@ -109,10 +114,17 @@ const MainApp: React.FC = () => {
       {/* Main Content Body */}
       <main className="flex-1">
         {currentView.page === 'home' && (
-          <>
+          <div className="relative overflow-x-clip">
+            {DevHomepageCalligraphyStudio ? (
+              <Suspense fallback={<HomepageCalligraphyOverlay />}>
+                <DevHomepageCalligraphyStudio />
+              </Suspense>
+            ) : (
+              <HomepageCalligraphyOverlay />
+            )}
             <RuiHero onNavigate={handleNavigate} />
             <CuratedEditorialGrid onNavigate={handleNavigate} />
-          </>
+          </div>
         )}
 
         {currentView.page === 'work' && (
