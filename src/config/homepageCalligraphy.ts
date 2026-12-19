@@ -285,9 +285,9 @@ export const CALLIGRAPHY_ANIMATION_CONFIG = {
       tipWidth: 16,
       bodyWidth: 25,
       envelopeWidth: 51,
-      start: 0.822,
-      end: 0.892,
-      easing: 'cubic-bezier(0.25, 0.12, 0.3, 1)',
+      start: 0.812,
+      end: 0.955,
+      easing: 'cubic-bezier(0.22, 0.05, 0.2, 1)',
     },
     {
       id: 'stroke-11b-mu-hook',
