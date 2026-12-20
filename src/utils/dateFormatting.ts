@@ -47,6 +47,17 @@ export function formatFullDate(rawDate?: string | null, fallback = ''): string {
 }
 
 /**
+ * Returns today's browser-local calendar date in the canonical RUI archival format: YYYY.MM.DD.
+ * Uses local calendar components rather than UTC/toISOString() to avoid timezone day shifts.
+ */
+export function getTodayLocalArchivalDate(now: Date = new Date()): string {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}.${month}.${day}`;
+}
+
+/**
  * Extracts 4-digit year from date string or returns fallback.
  */
 export function formatYear(rawDate?: string | null, fallback = '2026'): string {

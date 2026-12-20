@@ -39,7 +39,7 @@ import {
 } from '../types';
 import { EntryReaderPreview } from './EntryReaderPreview';
 import { FormattedTextarea } from '../utils/textFormatting';
-import { formatFullDate } from '../utils/dateFormatting';
+import { formatFullDate, getTodayLocalArchivalDate } from '../utils/dateFormatting';
 import { normalizeRelatedEntryIds } from '../utils/crossReferences';
 import { api } from '../services/api';
 import { ImageUploaderField } from './ImageUploaderField';
@@ -125,11 +125,12 @@ export const EntryEditor: React.FC<EntryEditorProps> = ({
   }, [assignedStudy, effectiveMedium]);
 
   // Dates & Location
-  const [createdDate, setCreatedDate] = useState(
-    initialEntry?.createdDate
-      ? formatFullDate(initialEntry.createdDate)
-      : ''
-  );
+  const [createdDate, setCreatedDate] = useState(() => {
+    if (initialEntry) {
+      return initialEntry.createdDate ? formatFullDate(initialEntry.createdDate) : '';
+    }
+    return getTodayLocalArchivalDate();
+  });
   const [displayDate, setDisplayDate] = useState(initialEntry?.displayDate || '');
   const [location, setLocation] = useState(initialEntry?.location || '');
 
