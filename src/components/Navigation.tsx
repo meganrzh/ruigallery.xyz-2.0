@@ -15,9 +15,8 @@ export const Navigation: React.FC<NavigationProps> = ({ currentView, onNavigate 
   };
 
   const handleNav = (view: AppView) => {
-    onNavigate(view);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onNavigate(view);
   };
 
   return (
